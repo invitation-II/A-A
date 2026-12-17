@@ -49,7 +49,9 @@ button,a,input,textarea{font:inherit}button{cursor:pointer}
 .envelope.open{animation:none}.envelope.open .env-flap{transform:rotateX(180deg)}
 .envelope.open .env-seal{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(35deg)}
 .envelope.rise .env-letter{transform:translateY(-44%);box-shadow:0 8px 20px #6b4a1f55}
-.envelope.zoom{transform:scale(13);transition:transform 2s cubic-bezier(.7,0,.25,1)}
+.envelope.zoom{transform:scale(4);opacity:0;
+  transition:transform .7s ease, opacity .7s ease;
+}
 .envelope.zoom .env-letter{transform:translateY(-44%);z-index:3}
 
 /* ===== الفضاء المضيء ===== */
@@ -342,7 +344,7 @@ envelope.addEventListener("click",()=>{
     document.body.classList.add("started");$("intro").classList.add("hide");
     setTimeout(()=>$("intro").remove(),1300);
     render();setTimeout(start,700);
-  },3800);
+  },1700);
 });
 
 function updateCountdown(){
