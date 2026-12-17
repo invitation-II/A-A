@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f0e6">
-<title>دعوة زفاف محمد ودعاء</title>
+<title>دعوة حضور زفاف محمد ودعاء</title>
+<meta name="description" content="بكل الحب والفرح ندعوكم لحضور حفل زفاف محمد ودعاء، الجمعة ١٢ فبراير ٢٠٢٧">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="دعوة حضور زفاف محمد ودعاء">
+<meta property="og:description" content="بكل الحب والفرح ندعوكم لحضور حفل زفاف محمد ودعاء، الجمعة ١٢ فبراير ٢٠٢٧">
+<meta property="og:url" content="https://invitation-ii.github.io/A-A/">
+<meta property="og:image" content="https://invitation-ii.github.io/A-A/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="دعوة زفاف رقمية عصرية بالعربية بألوان العاجي والذهبي. ظرف كريمي بختم شمع ذهبي يُفتح ثم تسير الكاميرا بهدوء في فضاء مضيء بين باقات ورد أبيض وشرائط ساتان طائرة وقصاصات ذهبية متساقطة، وتظهر الأسماء والموعد والمكان وتأكيد الحضور عبر واتساب. مستوحاة من دعوات الورد الأبيض والخط المائل الأنيق.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,6 +86,13 @@ body.started #stage{opacity:1;visibility:visible}
 .names{font:clamp(2.6rem,12vw,4.4rem)/1.2 var(--cal);color:var(--brown);margin:4px 0}
 .names small{font:.5em var(--script);color:var(--gold);margin:0 .3em}
 .en{font:clamp(1.8rem,7vw,2.6rem) var(--script);color:var(--gold);margin:0}
+.duo{display:flex;align-items:flex-start;justify-content:center;gap:clamp(8px,3vw,22px);margin:4px 0 8px}
+.who{flex:1;max-width:210px}
+.pic{width:clamp(108px,30vw,160px);aspect-ratio:1;margin:0 auto 10px;border-radius:50%;padding:6px;background:linear-gradient(135deg,#f3dc9c,#b8903e,#f3dc9c);box-shadow:0 12px 30px #6b4a1f44}
+.pic>*{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fffdf8}
+.who h3{font:clamp(1.8rem,7vw,2.6rem)/1.2 var(--cal);margin:0}
+.who p{font:clamp(1.4rem,5vw,1.9rem) var(--script);color:var(--gold);margin:0}
+.amp{align-self:center;font:clamp(2rem,8vw,3rem) var(--script);color:var(--gold2)}
 .date-day{font:1.7rem var(--cal);color:var(--gold)}
 .date-number{font:clamp(5rem,26vw,8rem)/1 var(--serif);color:var(--brown);margin:2px 0}
 .date-month{font:2rem var(--cal)}.date-time{margin-top:10px;color:#7a6a4e}
@@ -110,6 +125,7 @@ body.started .controls{display:flex}
 <div class="progress" id="progress"></div>
 <div class="controls">
  <button class="control" id="musicBtn" aria-label="تشغيل الموسيقى">♫</button>
+ <button class="control" id="trackBtn" aria-label="تغيير الموسيقى" hidden>⇄</button>
  <button class="control" id="topBtn" aria-label="إيقاف الرحلة">Ⅱ</button>
 </div>
 
@@ -148,11 +164,12 @@ body.started .controls{display:flex}
   </section>
   <section class="panel">
    <p class="kicker rv" style="--d:0">THE BEGINNING OF FOREVER</p>
-   <div class="mono rv" style="--d:1"><span id="monoA"></span><i>&amp;</i><span id="monoB"></span></div>
-   <img class="photo" id="couplePhoto" alt="صورة العروسين">
-   <h2 class="names rv" style="--d:2"><span id="groomName"></span><small>&amp;</small><span id="brideName"></span></h2>
-   <p class="en rv" style="--d:3" id="namesEn"></p>
-   <p class="copy rv" style="--d:4" id="tagline"></p>
+   <div class="duo rv" style="--d:1">
+    <div class="who"><div class="pic" id="picG"></div><h3 id="groomName"></h3><p id="groomEn"></p></div>
+    <div class="amp">&amp;</div>
+    <div class="who"><div class="pic" id="picB"></div><h3 id="brideName"></h3><p id="brideEn"></p></div>
+   </div>
+   <p class="copy rv" style="--d:3" id="tagline"></p>
   </section>
   <section class="panel">
    <p class="kicker rv" style="--d:0">SAVE THE DATE</p>
@@ -207,15 +224,19 @@ const INVITE = {
   dateISO:"2027-02-12T19:00:00", dayName:"الجمعة", dayNum:"١٢", monthYear:"فبراير ٢٠٢٧", timeText:"الساعة السابعة مساءً",
   venue:"قاعة الأحلام", address:"شارع التسعين، التجمع الخامس، القاهرة", mapUrl:"https://maps.google.com/?q=Cairo",
   families:"عائلة محمد وعائلة دعاء",
-  coupleImage:"", /* مثال: "couple.png" */
-  music:"", /* مثال: "music.mp3" بجانب الملف — اتركه فارغًا لبيانو الدعوة المدمج */
+  groomImage:"", /* صورة العريس مثل "groom.jpg" بجانب الملف — اتركها فارغة للرسمة الرمزية */
+  brideImage:"", /* صورة العروسة مثل "bride.jpg" */
+  music:"piano", /* "piano" = بيانو الدعوة المدمج، أو ملف مثل "music.mp3". لعدة مقاطع: ["piano","music1.mp3","music2.mp3"] ويظهر زر ⇄ لتبديلها */
   whatsapp:"201007505421" /* رقم واتساب بكود الدولة بدون + أو صفر */
 };
 const $=id=>document.getElementById(id), setText=(id,v)=>{$(id).textContent=v};
 const gE=INVITE.groomEn||"A", bE=INVITE.brideEn||"S";
-[["introGroom",INVITE.groom],["introBride",INVITE.bride],["groomName",INVITE.groom],["brideName",INVITE.bride],["tagline",INVITE.tagline],["dayName",INVITE.dayName],["dayNum",INVITE.dayNum],["monthYear",INVITE.monthYear],["timeText",INVITE.timeText],["venue",INVITE.venue],["address",INVITE.address],["families",INVITE.families],["seal",gE[0]+"&"+bE[0]],["envNames",INVITE.groom+" & "+INVITE.bride],["introScript",gE+" & "+bE],["monoA",gE[0]],["monoB",bE[0]],["namesEn",gE+" & "+bE]].forEach(a=>setText(...a));
+[["introGroom",INVITE.groom],["introBride",INVITE.bride],["groomName",INVITE.groom],["brideName",INVITE.bride],["tagline",INVITE.tagline],["dayName",INVITE.dayName],["dayNum",INVITE.dayNum],["monthYear",INVITE.monthYear],["timeText",INVITE.timeText],["venue",INVITE.venue],["address",INVITE.address],["families",INVITE.families],["seal",gE[0]+"&"+bE[0]],["envNames",INVITE.groom+" & "+INVITE.bride],["introScript",gE+" & "+bE],["groomEn",gE],["brideEn",bE]].forEach(a=>setText(...a));
 $("mapLink").href=INVITE.mapUrl||"#";
-if(INVITE.coupleImage){const ph=$("couplePhoto");ph.onload=()=>{ph.style.display="block"};ph.src=INVITE.coupleImage}
+const AV_G=`<svg viewBox="0 0 100 100" role="img" aria-label="العريس"><rect width="100" height="100" fill="#f4ecdc"/><path d="M14 100C16 76 34 68 50 68S84 76 86 100Z" fill="#2c3a45"/><path d="M40 68L50 86L60 68Z" fill="#fff"/><path d="M50 74l-6-3v7zM50 74l6-3v7z" fill="#c9a55e"/><rect x="43" y="58" width="14" height="12" rx="5" fill="#e9c4a0"/><ellipse cx="50" cy="42" rx="17" ry="20" fill="#f0cfae"/><path d="M33 40C32 22 44 18 50 18S68 22 67 40C62 32 58 29 50 29S38 32 33 40Z" fill="#3b2a22"/><circle cx="43.5" cy="44" r="1.8" fill="#2b2118"/><circle cx="56.5" cy="44" r="1.8" fill="#2b2118"/><path d="M44 52Q50 57 56 52" stroke="#a8604f" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+const AV_B=`<svg viewBox="0 0 100 100" role="img" aria-label="العروسة"><rect width="100" height="100" fill="#f4ecdc"/><path d="M22 100C18 60 22 22 50 12C78 22 82 60 78 100Z" fill="#fff" opacity=".85" stroke="#e6dcc4"/><path d="M12 100C14 78 32 70 50 70S86 78 88 100Z" fill="#fffaf0" stroke="#d9c79c"/><circle cx="50" cy="14" r="6" fill="#5a3a2b"/><rect x="43" y="58" width="14" height="12" rx="5" fill="#f3d2b4"/><ellipse cx="50" cy="42" rx="15.5" ry="18.5" fill="#f6d9bf"/><path d="M34 40C32 22 42 17 50 17S68 22 66 40C61 31 57 28 50 28S39 31 34 40Z" fill="#5a3a2b"/><circle cx="44" cy="44" r="1.7" fill="#2b2118"/><circle cx="56" cy="44" r="1.7" fill="#2b2118"/><path d="M45 51Q50 56 55 51" stroke="#b5655a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="36" cy="23" r="3" fill="#d98289"/><circle cx="42" cy="19" r="2.4" fill="#fff"/><circle cx="64" cy="23" r="3" fill="#d98289"/></svg>`;
+function setPic(id,src,svg){const box=$(id);box.innerHTML=svg;if(src){const im=new Image();im.alt="";im.onload=()=>{box.innerHTML="";box.appendChild(im)};im.src=src}}
+setPic("picG",INVITE.groomImage,AV_G);setPic("picB",INVITE.brideImage,AV_B);
 
 /* قصاصات ذهبية متساقطة */
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -333,13 +354,15 @@ updateCountdown();setInterval(updateCountdown,1000);
 
 /* موسيقى بيانو مبهجة مولّدة بـ Web Audio (أو ملف خاص عبر INVITE.music) */
 let ac,mg,musicOn=false,starting=false,mt,ms=0,fileAudio=null;
+const TRACKS=[].concat(INVITE.music||"piano").filter(Boolean);let trackIx=0;
 const EIGHTH=.26,mtof=m=>440*Math.pow(2,(m-69)/12);
 const chords=[[48,52,55,60],[43,50,55,59],[45,52,57,60],[40,47,52,55],[41,48,53,57],[48,52,55,60],[41,48,53,57],[43,50,55,59]];
 const MEL=[[[0,76,2],[2,79,2],[4,84,2],[6,79,2]],[[0,74,2],[2,79,2],[4,83,2],[6,79,2]],[[0,72,2],[2,76,2],[4,81,2],[6,76,2]],[[0,71,2],[2,76,2],[4,79,3],[7,76,1]],[[0,72,2],[2,77,2],[4,81,2],[6,77,2]],[[0,76,2],[2,79,2],[4,84,3],[7,83,1]],[[0,81,2],[2,79,2],[4,77,2],[6,72,2]],[[0,74,1],[1,77,1],[2,79,2],[4,83,3],[7,79,1]]];
 function note(f,t,d,v){const dec=Math.min(d,Math.max(.6,2.4-f/400));[[1,1],[2,.42],[3,.2],[4,.09]].forEach(([h,a],i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=f*h*(1+i*.0004);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v*a,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+dec/(1+i*.6));o.connect(g);g.connect(mg);o.start(t);o.stop(t+dec+.05)})}
 async function startAmbience(){
   if(musicOn||starting)return;starting=true;
-  if(INVITE.music){try{if(!fileAudio){fileAudio=new Audio(INVITE.music);fileAudio.loop=true;fileAudio.volume=.7}await fileAudio.play();musicOn=true;$("musicBtn").textContent="♫";starting=false;return}catch(e){fileAudio=null}}
+  const tr=TRACKS[trackIx];
+  if(tr!=="piano"){try{if(!fileAudio||fileAudio.dataset.src!==tr){if(fileAudio)fileAudio.pause();fileAudio=new Audio(tr);fileAudio.dataset.src=tr;fileAudio.loop=true;fileAudio.volume=.7}await fileAudio.play();musicOn=true;$("musicBtn").textContent="♫";starting=false;return}catch(e){fileAudio=null}}
   try{
     if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)throw 0;ac=new C();mg=ac.createGain();mg.gain.value=.55;const f=ac.createBiquadFilter();f.type="lowpass";f.frequency.value=5200;mg.connect(f);f.connect(ac.destination);const cv=ac.createConvolver(),n=ac.sampleRate*1.8|0,bf=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=bf.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6)}cv.buffer=bf;const wet=ac.createGain();wet.gain.value=.28;f.connect(cv);cv.connect(wet);wet.connect(ac.destination)}
     await ac.resume();if(ac.state!=="running")throw 0;
@@ -350,6 +373,8 @@ async function startAmbience(){
 }
 function stopAmbience(){musicOn=false;clearInterval(mt);if(fileAudio)fileAudio.pause();if(ac&&ac.state==="running")ac.suspend();$("musicBtn").textContent="♪"}
 $("musicBtn").addEventListener("click",()=>musicOn?stopAmbience():startAmbience());
+if(TRACKS.length>1)$("trackBtn").hidden=false;
+$("trackBtn").addEventListener("click",()=>{stopAmbience();trackIx=(trackIx+1)%TRACKS.length;startAmbience()});
 
 /* تأكيد الحضور */
 let attending=null,guests=1;
