@@ -89,6 +89,56 @@ body.started #stage{opacity:1;visibility:visible}
 .names small{font:.5em var(--script);color:var(--gold);margin:0 .3em}
 .en{font:clamp(1.8rem,7vw,2.6rem) var(--script);color:var(--gold);margin:0}
 .duo{display:flex;align-items:flex-start;justify-content:center;gap:clamp(8px,3vw,22px);margin:4px 0 8px}
+.couple-wrap {
+    text-align: center;
+    margin: 8px auto 14px;
+}
+
+.couple-pic {
+    width: min(62vw, 260px);
+    aspect-ratio: 1;
+    margin: 0 auto 14px;
+    padding: 7px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#f3dc9c,#b8903e,#f3dc9c);
+    box-shadow: 0 12px 30px #6b4a1f44;
+}
+
+.couple-pic img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #fffdf8;
+}
+
+.couple-names {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.couple-names h3 {
+    font: clamp(1.8rem,7vw,2.6rem)/1.2 var(--cal);
+    margin: 0;
+}
+
+.couple-names span,
+.couple-en span {
+    color: var(--gold);
+}
+
+.couple-en {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    direction: ltr;
+    font: 1.7rem var(--script);
+    color: var(--gold);
+    margin-top: 4px;
+}
 .who{flex:1;max-width:210px}
 .pic{width:clamp(108px,30vw,160px);aspect-ratio:1;margin:0 auto 10px;border-radius:50%;padding:6px;background:linear-gradient(135deg,#f3dc9c,#b8903e,#f3dc9c);box-shadow:0 12px 30px #6b4a1f44}
 .pic>*{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fffdf8}
@@ -166,11 +216,23 @@ body.started .controls{display:flex}
   </section>
   <section class="panel">
    <p class="kicker rv" style="--d:0">THE BEGINNING OF FOREVER</p>
-   <div class="duo rv" style="--d:1">
-    <div class="who"><div class="pic" id="picG"></div><h3 id="groomName"></h3><p id="groomEn"></p></div>
-    <div class="amp">&amp;</div>
-    <div class="who"><div class="pic" id="picB"></div><h3 id="brideName"></h3><p id="brideEn"></p></div>
-   </div>
+   <div class="couple-wrap rv" style="--d:1">
+    <div class="couple-pic">
+        <img src="couple.png" alt="محمد ودعاء">
+    </div>
+
+    <div class="couple-names">
+        <h3 id="groomName"></h3>
+        <span>&amp;</span>
+        <h3 id="brideName"></h3>
+    </div>
+
+    <div class="couple-en">
+        <span id="groomEn"></span>
+        <span>&amp;</span>
+        <span id="brideEn"></span>
+    </div>
+</div>
    <p class="copy rv" style="--d:3" id="tagline"></p>
   </section>
   <section class="panel">
@@ -226,8 +288,7 @@ const INVITE = {
   dateISO:"2027-02-12T19:00:00", dayName:"الجمعة", dayNum:"١٢", monthYear:"فبراير ٢٠٢٧", timeText:"الساعة السابعة مساءً",
   venue:"قاعة الأحلام", address:"شارع التسعين، التجمع الخامس، القاهرة", mapUrl:"https://maps.google.com/?q=Cairo",
   families:"عائلة محمد وعائلة دعاء",
-  groomImage:"", /* صورة العريس مثل "groom.jpg" بجانب الملف — اتركها فارغة للرسمة الرمزية */
-  brideImage:"", /* صورة العروسة مثل "bride.jpg" */
+  coupleImage:"couple.png", /* صورة العروسين معًا */
   music:"piano", /* "piano" = بيانو الدعوة المدمج، أو ملف مثل "music.mp3". لعدة مقاطع: ["piano","music1.mp3","music2.mp3"] ويظهر زر ⇄ لتبديلها */
   whatsapp:"201007505421" /* رقم واتساب بكود الدولة بدون + أو صفر */
 };
@@ -235,10 +296,7 @@ const $=id=>document.getElementById(id), setText=(id,v)=>{$(id).textContent=v};
 const gE=INVITE.groomEn||"A", bE=INVITE.brideEn||"S";
 [["introGroom",INVITE.groom],["introBride",INVITE.bride],["groomName",INVITE.groom],["brideName",INVITE.bride],["tagline",INVITE.tagline],["dayName",INVITE.dayName],["dayNum",INVITE.dayNum],["monthYear",INVITE.monthYear],["timeText",INVITE.timeText],["venue",INVITE.venue],["address",INVITE.address],["families",INVITE.families],["seal",gE[0]+"&"+bE[0]],["envNames",INVITE.groom+" & "+INVITE.bride],["introScript",gE+" & "+bE],["groomEn",gE],["brideEn",bE]].forEach(a=>setText(...a));
 $("mapLink").href=INVITE.mapUrl||"#";
-const AV_G=`<svg viewBox="0 0 100 100" role="img" aria-label="العريس"><rect width="100" height="100" fill="#f4ecdc"/><path d="M14 100C16 76 34 68 50 68S84 76 86 100Z" fill="#2c3a45"/><path d="M40 68L50 86L60 68Z" fill="#fff"/><path d="M50 74l-6-3v7zM50 74l6-3v7z" fill="#c9a55e"/><rect x="43" y="58" width="14" height="12" rx="5" fill="#e9c4a0"/><ellipse cx="50" cy="42" rx="17" ry="20" fill="#f0cfae"/><path d="M33 40C32 22 44 18 50 18S68 22 67 40C62 32 58 29 50 29S38 32 33 40Z" fill="#3b2a22"/><circle cx="43.5" cy="44" r="1.8" fill="#2b2118"/><circle cx="56.5" cy="44" r="1.8" fill="#2b2118"/><path d="M44 52Q50 57 56 52" stroke="#a8604f" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
-const AV_B=`<svg viewBox="0 0 100 100" role="img" aria-label="العروسة"><rect width="100" height="100" fill="#f4ecdc"/><path d="M22 100C18 60 22 22 50 12C78 22 82 60 78 100Z" fill="#fff" opacity=".85" stroke="#e6dcc4"/><path d="M12 100C14 78 32 70 50 70S86 78 88 100Z" fill="#fffaf0" stroke="#d9c79c"/><circle cx="50" cy="14" r="6" fill="#5a3a2b"/><rect x="43" y="58" width="14" height="12" rx="5" fill="#f3d2b4"/><ellipse cx="50" cy="42" rx="15.5" ry="18.5" fill="#f6d9bf"/><path d="M34 40C32 22 42 17 50 17S68 22 66 40C61 31 57 28 50 28S39 31 34 40Z" fill="#5a3a2b"/><circle cx="44" cy="44" r="1.7" fill="#2b2118"/><circle cx="56" cy="44" r="1.7" fill="#2b2118"/><path d="M45 51Q50 56 55 51" stroke="#b5655a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="36" cy="23" r="3" fill="#d98289"/><circle cx="42" cy="19" r="2.4" fill="#fff"/><circle cx="64" cy="23" r="3" fill="#d98289"/></svg>`;
-function setPic(id,src,svg){const box=$(id);box.innerHTML=svg;if(src){const im=new Image();im.alt="";im.onload=()=>{box.innerHTML="";box.appendChild(im)};im.src=src}}
-setPic("picG",INVITE.groomImage,AV_G);setPic("picB",INVITE.brideImage,AV_B);
+
 
 /* قصاصات ذهبية متساقطة */
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
